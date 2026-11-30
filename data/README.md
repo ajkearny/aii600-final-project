@@ -54,6 +54,22 @@ curl -fL -H "User-Agent: aii600-project/1.0" -o data/oracle-cards-20261116220156
 
 Scryfall replaces its bulk files daily, so the dated link may stop working. Take the current link (`jsonl_download_uri`) from https://api.scryfall.com/bulk-data/oracle-cards. The new file has a different hash, so update the hash here and in `mtg.py` together.
 
+## Released file
+
+`mtg_data_clean.csv` is the only file on the `data` release. It is built by `clean_data.ipynb` from the two raw files above: one row per two-colour, 40-card deck.
+
+| File | SHA-256 |
+|---|---|
+| `mtg_data_clean.csv` | `0fd202953b6a23c5db5d74c97dcc65eb2228070862b129eeab4a86b1d1d3aab7` |
+
+On another machine, from the project root:
+
+```bash
+gh release download data --dir data --repo ajkearny/aii600-final-project
+```
+
+`models/common.py` checks this hash every time it loads the file.
+
 ## Build the database
 
 ```bash

@@ -98,4 +98,9 @@ def best_colour(res, train):
     runner_up = ranking[1][0]
     contrast = colour_vector(res, best) - colour_vector(res, runner_up)
     p_value = float(np.squeeze(res.t_test(contrast).pvalue))
-    return {"best": best, "runner_up": runner_up, "p_vs_runner_up": p_value, "ranking": ranking}
+    return {
+        "best": best,
+        "runner_up": runner_up,
+        "p_vs_runner_up": p_value,
+        "ranking": ranking,
+    }
