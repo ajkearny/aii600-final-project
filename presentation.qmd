@@ -1,5 +1,6 @@
 ---
-title: "Project title"
+title: "Building a Better Bloomburrow Deck"
+subtitle: "What to change in a two-colour Premier Draft deck to win more games"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +12,36 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+Build your two-colour Bloomburrow deck like this:
+
+- **16 lands**, not 17
+- **Average mana value as low as your pool allows** (about 2.2 to 2.5)
+- **As many creatures as your pool allows** (up to about 19)
+
+If you have two possible builds, play the one the model gives the higher win chance.
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+Held-out decks that followed this advice won **57.3 per 100 games**. Decks on 17 lands won **55.6**.
+
+**+1.7 wins per 100 games**
+
+- Lands have a real peak at 16. Cheaper decks and more creatures are better up to the edge of what players build.
+- There is no middle "sweet spot" for mana value: lower is simply better.
+- The loss is 1 − p (the chance of losing a game), so the best build is the one with the highest predicted win chance.
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+The advice did **no better than 17 lands in about 2%** of resamples (roughly 1 in 50).
+
+- The gain is +1.7 wins per 100, with a 95% range of **+0.1 to +3.0**. It could be small.
+- This is sampling noise only. Players chose these decks, so cheap, creature-heavy decks may win because they are stronger decks, not because of how they are built. We can't separate the two.
+- Only tested on Bloomburrow, Premier Draft, best-of-1, two-colour decks (30 Jul to 3 Sep 2024).
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+Being less wrong is worth **almost nothing here**.
+
+- Four times more training data lowers the held-out error by only **0.009 wins per 100 games**, and the advice doesn't change.
+- A deck plays about 5 games, so most of the error (about 17 wins per 100) is luck. The model beats the baseline by only 0.07.
+- The value is in the advice (+1.7 per 100), not in a better model. Better data, such as card quality or player skill, would help more than more of the same data.

@@ -123,6 +123,7 @@ This file is the history of the project. Append an entry when a choice changes t
 
 - Why. The evidence. 
     - Premier Draft is best-of-1, so one game stands for one match, and 1 - p is the chance of losing it. This replaces the best-of-3 match formula in `PROPOSAL.md`. Wins per 100 games is a unit a player can read, and it is the unit of the decision.
+    - The costlier mistake is a false change: advising a build that is no better than 17 lands can leave a player below the 55.6 baseline, while a missed improvement only leaves them at it. The gain is small (+1.7 wins per 100 games) and some options are not separable (BG vs WG, p = 0.24).
 
 - Alternative. What you rejected.
     - The best-of-3 match formula p^2(3 - 2p), which does not match the data we use. Squared error or log loss as the reported score, which are fine for fitting but not in the units of the decision.
@@ -162,3 +163,58 @@ This file is the history of the project. Append an entry when a choice changes t
     - Reporting a peak to match the proposal, or naming BG as the best pair at p = 0.24.
 - Revisit. What would change the choice.
     - If we can add card quality or skill, refit and check that mana value still matters. Results only cover Bloomburrow, Premier Draft, best-of-1, two-colour decks, 30 July to 3 September 2024.
+
+## 2026-11-30: Where the model wins and ties, and what counts as a tie (Mitch)
+
+- Decision. What you chose.
+    - Score the model against the baseline by colour pair and by mana value bin, as baseline error minus model error in wins per 100 games (positive = the model wins). A gap smaller than 0.1 counts as a tie.
+- Why. The evidence.
+    - Overall the model beats the baseline by only about 0.07 (17.42 against 17.49), so most groups tie. The model wins by about 0.2 for WG, BG and BR, ties for UG, WB, WR, RG and UR, and is slightly worse for UB (-0.25) and WU (-0.13). By mana value it wins from 2.2 to 2.8 (+0.1 to +0.2), ties from 2.8 to 3.1, and loses above 3.1 (-0.1 and -0.3), where there are few decks. These gaps are tiny next to a single-deck error of about 17, which is mostly luck in a deck's few games. The 0.1 cutoff is our own choice and the gaps have no error bars.
+- Alternative. What you rejected.
+    - Calling every positive gap a win. Adding error bars to each gap, which we skipped because the point of the model is the advice, not predicting one deck.
+- Revisit. What would change the choice.
+    - If we add error bars and a gap we called a tie turns out to be clearly different from 0, or if the held-out error becomes much lower than the baseline.
+
+## 2026-11-30: "Too expensive hurts more than too cheap" is not supported (Mitch)
+
+- Decision. What you chose.
+    - Test the claim by moving the same distance (0.2, 0.4, 0.6 mana value) up and down from the average training deck (2.81) on the model's predicted curve. The gap is wins lost going pricier minus wins gained going cheaper, and we bootstrap it by resampling drafts and refitting (50 refits, seed 0). We report the claim as not supported.
+- Why. The evidence.
+    - Going cheaper helps (+0.46, +0.90, +1.31 wins per 100) and going pricier hurts about the same (-0.48, -0.99, -1.51). The bootstrap gap averages 0.02, 0.07 and 0.16, and its 95% range includes 0 at every distance (for example -0.88 to 1.04 at 0.6). There is no middle peak, so "too cheap" never hurts in this data.
+- Alternative. What you rejected.
+    - Reporting the point estimates as support for the claim, because they lean that way but are well inside the noise.
+- Revisit. What would change the choice.
+    - If we add card quality or skill and the curve gets a real peak, or if more data narrows the range so that it excludes 0.
+
+## 2026-11-30: Risk of the advice is measured by resampling the test drafts (Mitch)
+
+- Decision. What you chose.
+    - The risk number for the presentation is how often the advice does no better than playing 17 lands. We resample the held-out drafts 200 times (seed 0) and recompute the gain each time, keeping the best values and the cutoffs fixed from the training data.
+- Why. The evidence.
+    - The gain is +1.7 wins per 100 games (57.3 against 55.6), with a 95% range of +0.13 to +2.97. The advice did no better than 17 lands in about 2% of resamples. This covers sampling noise only. It does not cover the chance that cheap, creature-heavy decks win because they are stronger decks, which we cannot separate from how they are built, so we say that in words next to the number.
+- Alternative. What you rejected.
+    - Using the held-out error (17.42) as the risk, because it measures how well we predict one deck, not how safe the action is. Resampling the training data as well, which would mix in the cost of refitting.
+- Revisit. What would change the choice.
+    - If we add card quality or skill, redo the resampling. If the 2% moves much with 1,000 resamples instead of 200, report the new value.
+
+## 2026-11-30: SGD uses a learning rate argument `lr`, now 0.5 (Mitch)
+
+- Decision. What you chose.
+    - The hand-written SGD model's `fit` takes `lr` (renamed from `alpha`), with a default of 0.5, 200 epochs and batches of 256, on standardised inputs. `analysis.ipynb` calls it with `lr=0.5`.
+- Why. The evidence.
+    - SGD is only a check on the statsmodels fit. Its held-out error is 17.56 against 17.42 for statsmodels. The largest gap in a single deck's prediction is 13 wins per 100, which probably comes from a few odd decks at the edge of the data where the squared terms are extreme, so we use SGD to confirm the shape and not the exact numbers.
+- Alternative. What you rejected.
+    - Keeping the earlier learning rate of 0.01, which suits the old unstandardised inputs and would be slow on standardised ones.
+- Revisit. What would change the choice.
+    - If the mean gap between SGD and statsmodels predictions is not small, or if more epochs bring SGD much closer to the statsmodels fit.
+
+## 2026-11-30: Release only the cleaned deck file and check its hash (Mitch)
+
+- Decision. What you chose.
+    - `mtg_data_clean.csv` is the only file on the `data` release. The two raw files are downloaded from their sources with the commands in `data/README.md`. The SHA-256 of the cleaned file is recorded in `data/README.md`, and `load_decks` in `models/common.py` stops if the file is missing or the hash is different.
+- Why. The evidence.
+    - 17Lands is CC BY 4.0, so a derived file can be republished with credit. Scryfall's terms do not allow republishing its data, but the cleaned file has only deck-level numbers (counts and average mana value), no card names or text. The release notes carry the 17Lands credit.
+- Alternative. What you rejected.
+    - Putting the raw files on the release, which Scryfall's terms do not allow. Leaving the cleaned file out, which would stop a new machine from running the models without rerunning the cleaning notebook.
+- Revisit. What would change the choice.
+    - If Scryfall or 17Lands change their terms, or if the cleaned file is rebuilt, in which case the hash changes in both places.
