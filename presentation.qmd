@@ -10,38 +10,48 @@ format:
     height: 720
 ---
 
+## Quick background
+
+Magic: The Gathering is a card game. Before a game, each player builds a deck. We studied one kind of deck-building: players pick cards from packs they open, then build a deck from their picks.
+
+- **Land cards** give you the energy to play your other cards. A deck needs some, but too many leaves you with nothing to play.
+- **Creature cards** are the characters that fight for you.
+- **Cost** is how much energy a card needs to play. Cheap cards can be played early. We call the deck's average cost its **mana value**.
+
+Our question: **how should you build your deck to win more games?**
+
 ## Action
 
-Build your two-colour Bloomburrow deck like this:
+Build your deck like this:
 
-- **16 lands**, not 17
-- **Average mana value as low as your pool allows** (about 2.2 to 2.5)
-- **As many creatures as your pool allows** (up to about 19)
+- **Use 16 land cards**, not 17
+- **Pick cheap cards**: aim for an average cost of about 2.2 to 2.5
+- **Use lots of creatures**: as many as you can, up to about 19
 
-If you have two possible builds, play the one the model gives the higher win chance.
+If you can build two different decks, play the one our model says is more likely to win.
 
 ## Reason
 
-Held-out decks that followed this advice won **57.3 per 100 games**. Decks on 17 lands won **55.6**.
+We tested this on decks the model had never seen. Decks that followed the advice won **57.3 out of every 100 games**. Decks with 17 lands won **55.6**.
 
-**+1.7 wins per 100 games**
+**That is about 2 extra wins per 100 games.**
 
-- Lands have a real peak at 16. Cheaper decks and more creatures are better up to the edge of what players build.
-- There is no middle "sweet spot" for mana value: lower is simply better.
-- The loss is 1 − p (the chance of losing a game), so the best build is the one with the highest predicted win chance.
+- 16 lands is the best number. A few more or fewer does worse.
+- Cheaper cards and more creatures keep helping, up to what real players build.
+- There is no perfect cost to aim for. Cheaper is just better.
 
 ## Risk
 
-The advice did **no better than 17 lands in about 2%** of resamples (roughly 1 in 50).
+The result could be a fluke. When we re-ran the test many times, the advice did no better than 17 lands about **2 times out of 100**.
 
-- The gain is +1.7 wins per 100, with a 95% range of **+0.1 to +3.0**. It could be small.
-- This is sampling noise only. Players chose these decks, so cheap, creature-heavy decks may win because they are stronger decks, not because of how they are built. We can't separate the two.
-- Only tested on Bloomburrow, Premier Draft, best-of-1, two-colour decks (30 Jul to 3 Sep 2024).
+- The gain could be as small as **0.1** extra wins per 100, or as big as **3.0**.
+- Players built these decks themselves. Good players may build cheap, creature-heavy decks, so those decks may win because the players are good, not because of how the decks are built. We can't tell which.
+- The data covers only one card set (Bloomburrow), one game mode, one-game matches and two-colour decks, from 30 Jul to 3 Sep 2024.
 
 ## Value
 
-Being less wrong is worth **almost nothing here**.
+A more accurate model would **not help much** here.
 
-- Four times more training data lowers the held-out error by only **0.009 wins per 100 games**, and the advice doesn't change.
-- A deck plays about 5 games, so most of the error (about 17 wins per 100) is luck. The model beats the baseline by only 0.07.
-- The value is in the advice (+1.7 per 100), not in a better model. Better data, such as card quality or player skill, would help more than more of the same data.
+- Four times more data only made the model's error smaller by a tiny amount (**0.009 wins per 100 games**). The advice stayed the same.
+- A deck only plays about 5 games, so luck decides most results. That is why the model is only slightly better than a simple guess.
+- The value is in the advice, not in a fancier model. To do better, we need new information, like how good each card is or how skilled each player is.
