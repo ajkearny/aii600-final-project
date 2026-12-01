@@ -1160,42 +1160,52 @@ margin-right: 0; }
 </div>
 
 </section>
+<section id="quick-background" class="slide level2">
+<h2>Quick background</h2>
+<p>Magic: The Gathering is a card game. Before a game, each player builds a deck. We studied one kind of deck-building: players pick cards from packs they open, then build a deck from their picks.</p>
+<ul>
+<li><strong>Land cards</strong> give you the energy to play your other cards. A deck needs some, but too many leaves you with nothing to play.</li>
+<li><strong>Creature cards</strong> are the characters that fight for you.</li>
+<li><strong>Cost</strong> is how much energy a card needs to play. Cheap cards can be played early. We call the deck’s average cost its <strong>mana value</strong>.</li>
+</ul>
+<p>Our question: <strong>how should you build your deck to win more games?</strong></p>
+</section>
 <section id="action" class="slide level2">
 <h2>Action</h2>
-<p>Build your two-colour Bloomburrow deck like this:</p>
+<p>Build your deck like this:</p>
 <ul>
-<li><strong>16 lands</strong>, not 17</li>
-<li><strong>Average mana value as low as your pool allows</strong> (about 2.2 to 2.5)</li>
-<li><strong>As many creatures as your pool allows</strong> (up to about 19)</li>
+<li><strong>Use 16 land cards</strong>, We compare this against a normal deck. Most players use 17 lands, so that is our “normal”.</li>
+<li><strong>Pick cheap cards</strong>: aim for an average cost of about 2.2 to 2.5</li>
+<li><strong>Use lots of creatures</strong>: as many as you can, up to about 19</li>
 </ul>
-<p>If you have two possible builds, play the one the model gives the higher win chance.</p>
+<p>If you can build two different decks, play the one our model says is more likely to win.</p>
 </section>
 <section id="reason" class="slide level2">
 <h2>Reason</h2>
-<p>Held-out decks that followed this advice won <strong>57.3 per 100 games</strong>. Decks on 17 lands won <strong>55.6</strong>.</p>
-<p><strong>+1.7 wins per 100 games</strong></p>
+<p>We tested this on decks the model had never seen. Decks that followed <strong>all</strong> of the advice won <strong>57.3 out of every 100 games</strong>. Normal decks with 17 lands won <strong>55.6</strong>.</p>
+<p><strong>That is about 2 extra wins per 100 games.</strong></p>
 <ul>
-<li>Lands have a real peak at 16. Cheaper decks and more creatures are better up to the edge of what players build.</li>
-<li>There is no middle “sweet spot” for mana value: lower is simply better.</li>
-<li>The loss is 1 − p (the chance of losing a game), so the best build is the one with the highest predicted win chance.</li>
+<li>16 lands is the best number. A few more or less performs worse.</li>
+<li>Cheaper cards and more creatures keep helping, as far as our data goes. Almost no one builds decks cheaper or more creature-heavy than this, so we can’t say what happens beyond it.</li>
+<li>There is no perfect cost to aim for. Cheaper is just better.</li>
 </ul>
 </section>
 <section id="risk" class="slide level2">
 <h2>Risk</h2>
-<p>The advice did <strong>no better than 17 lands in about 2%</strong> of resamples (roughly 1 in 50).</p>
+<p>The result could be a fluke. When we re-ran the test many times, the advice did no better than a normal deck about <strong>2 times out of 100</strong>.</p>
 <ul>
-<li>The gain is +1.7 wins per 100, with a 95% range of <strong>+0.1 to +3.0</strong>. It could be small.</li>
-<li>This is sampling noise only. Players chose these decks, so cheap, creature-heavy decks may win because they are stronger decks, not because of how they are built. We can’t separate the two.</li>
-<li>Only tested on Bloomburrow, Premier Draft, best-of-1, two-colour decks (30 Jul to 3 Sep 2024).</li>
+<li>The gain could be as small as <strong>0.1</strong> extra wins per 100, or as big as <strong>3.0</strong>.</li>
+<li>Players built these decks themselves. Good players may build cheap, creature-heavy decks, so those decks may win because the players are good, not because of how the decks are built. We can’t tell which.</li>
+<li>The data covers only one card set (Bloomburrow), one game mode (Premier Draft), one-game matches and two-colour decks, from 30 Jul to 3 Sep 2024.</li>
 </ul>
 </section>
 <section id="value" class="slide level2">
 <h2>Value</h2>
-<p>Being less wrong is worth <strong>almost nothing here</strong>.</p>
+<p>A more accurate model would <strong>not help much</strong> here.</p>
 <ul>
-<li>Four times more training data lowers the held-out error by only <strong>0.009 wins per 100 games</strong>, and the advice doesn’t change.</li>
-<li>A deck plays about 5 games, so most of the error (about 17 wins per 100) is luck. The model beats the baseline by only 0.07.</li>
-<li>The value is in the advice (+1.7 per 100), not in a better model. Better data, such as card quality or player skill, would help more than more of the same data.</li>
+<li>Four times more data only made the model’s error smaller by a tiny amount (<strong>0.009 wins per 100 games</strong>). The advice stayed the same as before.</li>
+<li>Each deck only played about 5 games, and a few games are mostly luck. Even a deck that wins 56% of the time can easily go 5–0 or 1–4. No model can predict that luck, so it can only beat a simple guess by a little.</li>
+<li>The value is in the advice, not in a fancier model. To do better, we need new information, like how good each card is or how skilled each player is.</li>
 </ul>
 
 </section>
