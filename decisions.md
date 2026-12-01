@@ -218,3 +218,15 @@ This file is the history of the project. Append an entry when a choice changes t
     - Putting the raw files on the release, which Scryfall's terms do not allow. Leaving the cleaned file out, which would stop a new machine from running the models without rerunning the cleaning notebook.
 - Revisit. What would change the choice.
     - If Scryfall or 17Lands change their terms, or if the cleaned file is rebuilt, in which case the hash changes in both places.
+
+
+## 2026-12-01: Presentation rewritten in plain language for people who do not play Magic (Mitch)
+
+- Decision. What you chose.
+    - `presentation.qmd` gets a "Quick background" slide (lands, creatures, cost) and plain wording throughout. The comparison is called a "normal deck" (17 lands), defined once on the Action slide and once on the Reason slide. The "cheaper and more creatures keep helping" claim now says it holds only as far as our data goes.
+- Why. The evidence.
+    - The audience may not know the game.
+- Alternative. What you rejected.
+    - Keeping the technical wording, which a listener who does not play Magic cannot follow. Making "16 lands, not 17" the headline, which hides that the gain also comes from cost, creatures and colours. .
+- Revisit. What would change the choice.
+    - If the audience turns out to know Magic, drop the background slide. If we change what counts as following the advice (for example, adding or removing the colour pair), the comparison wording and the 1,056 count change too.
