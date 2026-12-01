@@ -24,7 +24,7 @@ Our question: **how should you build your deck to win more games?**
 
 Build your deck like this:
 
-- **Use 16 land cards**, not 17
+- **Use 16 land cards**, We compare this against a normal deck. Most players use 17 lands, so that is our "normal".
 - **Pick cheap cards**: aim for an average cost of about 2.2 to 2.5
 - **Use lots of creatures**: as many as you can, up to about 19
 
@@ -32,26 +32,26 @@ If you can build two different decks, play the one our model says is more likely
 
 ## Reason
 
-We tested this on decks the model had never seen. Decks that followed the advice won **57.3 out of every 100 games**. Decks with 17 lands won **55.6**.
+We tested this on decks the model had never seen. Decks that followed **all** of the advice won **57.3 out of every 100 games**. Normal decks with 17 lands won **55.6**.
 
 **That is about 2 extra wins per 100 games.**
 
-- 16 lands is the best number. A few more or fewer does worse.
-- Cheaper cards and more creatures keep helping, up to what real players build.
+- 16 lands is the best number. A few more or less performs worse.
+- Cheaper cards and more creatures keep helping, as far as our data goes. Almost no one builds decks cheaper or more creature-heavy than this, so we can't say what happens beyond it.
 - There is no perfect cost to aim for. Cheaper is just better.
 
 ## Risk
 
-The result could be a fluke. When we re-ran the test many times, the advice did no better than 17 lands about **2 times out of 100**.
+The result could be a fluke. When we re-ran the test many times, the advice did no better than a normal deck about **2 times out of 100**.
 
 - The gain could be as small as **0.1** extra wins per 100, or as big as **3.0**.
 - Players built these decks themselves. Good players may build cheap, creature-heavy decks, so those decks may win because the players are good, not because of how the decks are built. We can't tell which.
-- The data covers only one card set (Bloomburrow), one game mode, one-game matches and two-colour decks, from 30 Jul to 3 Sep 2024.
+- The data covers only one card set (Bloomburrow), one game mode (Premier Draft), one-game matches and two-colour decks, from 30 Jul to 3 Sep 2024.
 
 ## Value
 
 A more accurate model would **not help much** here.
 
-- Four times more data only made the model's error smaller by a tiny amount (**0.009 wins per 100 games**). The advice stayed the same.
-- A deck only plays about 5 games, so luck decides most results. That is why the model is only slightly better than a simple guess.
+- Four times more data only made the model's error smaller by a tiny amount (**0.009 wins per 100 games**). The advice stayed the same as before.
+- Each deck only played about 5 games, and a few games are mostly luck. Even a deck that wins 56% of the time can easily go 5–0 or 1–4. No model can predict that luck, so it can only beat a simple guess by a little.
 - The value is in the advice, not in a fancier model. To do better, we need new information, like how good each card is or how skilled each player is.
