@@ -10,16 +10,6 @@ format:
     height: 720
 ---
 
-## Quick background
-
-Magic: The Gathering is a card game. Before a game, each player builds a deck. We studied one kind of deck-building: players pick cards from packs they open, then build a deck from their picks.
-
-- **Land cards** give you the energy to play your other cards. A deck needs some, but too many leaves you with nothing to play.
-- **Creature cards** are the characters that fight for you.
-- **Cost** is how much energy a card needs to play. Cheap cards can be played early. We call the deck's average cost its **mana value**.
-
-Our question: **how should you build your deck to win more games?**
-
 ## Action
 
 Build your deck like this:
